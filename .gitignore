@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Projeto estudo_slm_mathalgodb ---
+# Público: só código (notebooks) e CSVs. Documentos internos ficam fora.
+*.md
+!README.md
+# Ambiente, dados baixados e modelos
+.venv/
+mathalgodb.nt
+*.gguf
+.ipynb_checkpoints/
+.DS_Store
