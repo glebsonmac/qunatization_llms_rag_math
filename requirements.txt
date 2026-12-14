@@ -1,0 +1,16 @@
+# Dependências dos notebooks banco_questoes.ipynb e estudo_slm_mathalgodb.ipynb.
+# Versões usadas nos testes (Python 3.12, Mac M1). Instale com:  pip install -r requirements.txt
+# No Mac com Apple Silicon, o llama-cpp-python é compilado com Metal:
+#   CMAKE_ARGS="-DGGML_METAL=on" pip install -r requirements.txt
+# (a primeira célula de cada notebook já faz isso sozinha se faltar alguma biblioteca)
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+statsmodels==0.15.0
+scikit-learn==1.9.1
+matplotlib==3.11.2
+huggingface_hub==2.6.0
+llama-cpp-python==0.3.38
+ipython==9.19.1
+ipykernel==7.4.0
+nbconvert==7.17.2
