@@ -232,3 +232,17 @@ mathalgodb.nt
 *.gguf
 .ipynb_checkpoints/
 .DS_Store
+
+# Gerados pelo notebook a partir de resultados.csv (não essenciais: rodar o notebook recria)
+resultados_corrigidos.csv
+pares_rag.csv
+transicoes_quantizacao.csv
+matriz_esperado_indicado.csv
+tabela_h*.csv
+recuperacao_graphrag.csv
+erros_mais_comuns_*.csv
+resumo_geral.csv
+fig_*.png
+conferencia_manual_TESTE.csv
+_antigo/piloto_texto_livre/*
+!_antigo/piloto_texto_livre/resultados.csv
