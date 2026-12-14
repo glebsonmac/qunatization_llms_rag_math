@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!- Converted with LaTeX2HTML 0.6.4 (Tues Aug 30 1994) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds ->
+<P>
+<HEAD>
+<TITLE> BiConjugate Gradient Stabilized (Bi-CGSTAB)</TITLE>
+<meta name="description" value=" BiConjugate Gradient Stabilized (Bi-CGSTAB)">
+<meta name="keywords" value="report">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+</HEAD>
+<BODY><P>
+ <BR> <HR><A NAME=tex2html1014 HREF="node42.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.netlib.org/utk/icons/next_motif.gif"></A> <A NAME=tex2html1012 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.netlib.org/utk/icons/up_motif.gif"></A> <A NAME=tex2html1006 HREF="node40.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.netlib.org/utk/icons/previous_motif.gif"></A> <A NAME=tex2html1016 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.netlib.org/utk/icons/contents_motif.gif"></A> <A NAME=tex2html1017 HREF="node136.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.netlib.org/utk/icons/index_motif.gif"></A> <BR>
+<B> Next:</B> <A NAME=tex2html1015 HREF="node42.html"> Convergence</A>
+<B>Up:</B> <A NAME=tex2html1013 HREF="node19.html"> Nonstationary Iterative Methods</A>
+<B> Previous:</B> <A NAME=tex2html1007 HREF="node40.html"> Implementation</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00738000000000000000> BiConjugate Gradient Stabilized (Bi-CGSTAB)</A></H2>
+<P>
+<A NAME=secbcgstab>&#160;</A>
+<A NAME=1315>&#160;</A>
+<P>
+The BiConjugate Gradient Stabilized method (Bi-CGSTAB) was developed to
+solve nonsymmetric linear systems while avoiding the often irregular
+convergence<A NAME=1316>&#160;</A> patterns of the Conjugate
+Gradient Squared
+method (see Van der Vorst <A HREF="node135.html#vdVobicgstab">[207]</A>).  Instead of computing
+the CGS sequence
+<IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5635.gif">, Bi-CGSTAB computes <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5637.gif">
+where <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5639.gif"> is an <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap7351.gif">th degree polynomial describing a steepest
+descent update.
+<P>
+        <P><A NAME=1375>&#160;</A><A NAME=figpbcgstab>&#160;</A><IMG ALIGN=BOTTOM SRC="_22900_figure1320.gif">
+<BR><STRONG>Figure:</STRONG> The Preconditioned BiConjugate Gradient Stabilized Method<BR>
+<P>
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html1018 HREF="node42.html#SECTION00738100000000000000"> Convergence</A>
+<LI> <A NAME=tex2html1019 HREF="node43.html#SECTION00738200000000000000"> Implementation</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I> Jack Dongarra <BR>
+Mon Nov 20 08:52:54 EST 1995</I>
+</ADDRESS>
+</BODY>

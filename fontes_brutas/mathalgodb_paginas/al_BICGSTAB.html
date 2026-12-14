@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    
+    <meta name="description" content="A query frontend for the numerical algorithm knowledge graph." />
+
+	<meta name="author" content="MaRDI - Mathematical Research Data Initiative" />
+    <meta name="keywords" content="knowledge graph, SPARQL, numerical algorithms, algorithm knowledge graph" />
+
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+    </script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <script src = "https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    <link href="https://code.jquery.com/ui/1.13.2/themes/ui-lightness/jquery-ui.css" rel="stylesheet" />
+    <script>
+        // Resolve name collision between jQuery UI and Twitter Bootstrap
+        $.widget.bridge('uitooltip', $.ui.tooltip);
+    </script>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-A3rJD856KowSb7dwlZdYEkO39Gagi7vIsF0jrRAoQmDKKtQBHUuLZ9AsSv4jD4Xa" crossorigin="anonymous"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+    <!-- MathJax -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    
+    <link href="/static/css/base.03eced86764b.css" rel="stylesheet">
+
+    <link rel="icon" href="/static/images/favicon.d880ff03662f.ico" sizes="any">
+    <link rel="icon" href="/static/images/favicon.03aa30a494c6.svg" type="image/svg+xml">
+
+    
+    
+    
+        <script id="MARDI_NAMESPACE" type="application/json">"https://mardi4nfdi.de/mathalgodb/"</script>
+    
+        <script id="MARDI_NAMESPACE_VERSION" type="application/json">"https://mardi4nfdi.de/mathalgodb/0.1"</script>
+    
+
+    <link href="/static/search/css/object.1b81b1ed50bf.css" rel="stylesheet">
+
+    <title>MathAlgoDB | Query and Explore the Algorithm Knowledge Graph</title>
+</head>
+
+<body onload="body_onLoad('al:BICGSTAB')" class="d-flex flex-column h-100">
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark sticky-top bg-dark">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse" id="navbarCollapse">
+                    <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="/">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="/search/advanced/">Graph Query</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="/download/overview/">Download</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="/docs/">About</a>
+                        </li>
+                        
+                    </ul>
+                    <div class="d-flex">
+                        
+                            <form class="d-flex me-3" action="/search/simple/">
+                                <input class="form-control me-2" type="search" placeholder="Search graph" aria-label="Search" name="search_statement" value="" />
+                                <button class="btn btn-success" type="submit">Search</button>
+                            </form>
+                        
+                        
+                            <a class="btn btn-primary" role="button" aria-current="page" href="/user_management/login/?next=/object/al:BICGSTAB">Login</a>
+                        
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow">
+        <div class="container">
+            
+
+
+
+    <div class="d-flex justify-content-between">
+        <div>
+            <h1 id="label_id">Biconjugate Gradients Stabilized</h1>
+        </div>
+        <div>
+            <a href="/feedback/proposal/al:BICGSTAB" class="btn btn-default" aria-label="Plus"><i class="fa fa-plus"></i></a>
+        </div>
+    </div>
+
+    <div class="modal fade" id="change_label_modal" tabindex="-1" aria-labelledby="change_label_modal_label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="change_label_modal_label">Propose a change of the label:</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form method="POST" action="/feedback/change_label/al:BICGSTAB">
+                    <input type="hidden" name="csrfmiddlewaretoken" value="IUE3UJj5PWAdca6LYrnZEolA0c5soYIACrP7Nutlwo38FiXGjA8klLR7mtDgdTva">
+                    <div class="modal-body">
+                        Original label: Biconjugate Gradients Stabilized
+                    <div class="mb-3">
+                        <label for="new_label" class="form-label">New label:</label>
+                        <input type="text" name="new_label" placeholder="Biconjugate Gradients Stabilized" class="form-control" id="new_label" />
+                        <input type="hidden" name="next" value="/object/al:BICGSTAB" />
+                    </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary me-auto" data-bs-dismiss="modal">Close</button>
+                        
+                        <button class="btn btn-primary" type="submit">Submit proposal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="list-predicates">
+        <div class="card mt-4">
+            <div class="card-header custom-card-header-main">
+                Class:
+            </div>
+            <div class="card-body">
+                Algorithm
+            </div>
+        </div>
+        
+            
+        
+    </div>
+
+    <script>
+        var base_url_proposal_prefilled_full = "/feedback/proposal_full/";
+
+        var obj_uri = "al:BICGSTAB";
+
+        
+            var user_is_editor = false;
+        
+    </script>
+
+    <script src="/static/search/js/backend.0e546a4e7a4c.js"></script>
+
+    <script src="/static/search/js/object_page.4a3fd2d48ad1.js"></script>
+
+
+        </div>
+    </main>
+
+    <footer class="footer mt-3 py-2 bg-light fixed-bottom">
+        <div class="container">
+            <span class="text-muted">MathAlgoDB - Algorithm Knowledge Graph —</span>
+            <span class="text-muted">A <a href="https://www.mardi4nfdi.de" class="link-secondary" target="_blank">MaRDI</a> Project</span>
+            <span> — <a href="https://www.addtoany.com/share#url=http://mathalgodb.mardi4nfdi.de/object/al:BICGSTAB&amp;title=MathAlgoDB" target="_blank">Share</a></span>
+        </div>
+        <button type="button" class="btn btn-success" id="btn-back-to-top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </footer>
+
+    <footer class="mt-3 py-2 bg-light" style="visibility: hidden;">
+        <div class="container">
+            <span class="text-muted">MathAlgoDB - Algorithm Knowledge Graph —</span>
+            <span class="text-muted">A <a href="https://www.mardi4nfdi.de" class="link-secondary" target="_blank">MaRDI</a> Project</span>
+            <span> — <a href="https://www.addtoany.com/share#url=http://mathalgodb.mardi4nfdi.de/object/al:BICGSTAB&amp;title=MathAlgoDB" target="_blank">Share</a></span>
+        </div>
+    </footer>
+
+    <script src="/static/search/js/back_to_top.5986df92f2ce.js"></script>
+
+</body>
+</html>

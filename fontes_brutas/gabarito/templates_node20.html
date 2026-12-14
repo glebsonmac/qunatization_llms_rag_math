@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!- Converted with LaTeX2HTML 0.6.4 (Tues Aug 30 1994) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds ->
+<P>
+<HEAD>
+<TITLE> Conjugate Gradient Method (CG)</TITLE>
+<meta name="description" value=" Conjugate Gradient Method (CG)">
+<meta name="keywords" value="report">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+</HEAD>
+<BODY><P>
+ <BR> <HR><A NAME=tex2html762 HREF="node21.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.netlib.org/utk/icons/next_motif.gif"></A> <A NAME=tex2html760 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.netlib.org/utk/icons/up_motif.gif"></A> <A NAME=tex2html754 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.netlib.org/utk/icons/previous_motif.gif"></A> <A NAME=tex2html764 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.netlib.org/utk/icons/contents_motif.gif"></A> <A NAME=tex2html765 HREF="node136.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.netlib.org/utk/icons/index_motif.gif"></A> <BR>
+<B> Next:</B> <A NAME=tex2html763 HREF="node21.html"> Theory</A>
+<B>Up:</B> <A NAME=tex2html761 HREF="node19.html"> Nonstationary Iterative Methods</A>
+<B> Previous:</B> <A NAME=tex2html755 HREF="node19.html"> Nonstationary Iterative Methods</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00731000000000000000> Conjugate Gradient Method (CG)</A></H2>
+<P>
+<A NAME=seccg>&#160;</A>
+<A NAME=509>&#160;</A>
+<P>
+The Conjugate Gradient method is
+an effective method for symmetric positive definite systems.  It is
+the oldest and  best known of the nonstationary methods discussed
+here.  The method proceeds by generating vector sequences of iterates
+(<em>i.e.</em>, successive approximations to the solution), residuals
+corresponding to the iterates, and search directions<A NAME=511>&#160;</A> used in updating
+the iterates and residuals. Although the length of these sequences can
+become large, only a small number of vectors needs to be kept in
+memory.  In every iteration of the method, two inner products are
+performed in order to compute update scalars that are defined to
+make the sequences satisfy certain orthogonality conditions. On a
+symmetric positive definite linear system these conditions imply that
+the distance to the true solution is minimized in some norm.
+<P>
+The iterates <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5037.gif"> are updated in each iteration by a multiple 
+<IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5039.gif"> of the
+search direction vector <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5041.gif"><A NAME=514>&#160;</A>:
+<P><IMG ALIGN=BOTTOM SRC="_22900_displaymath515.gif"><P>
+Correspondingly the residuals <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5127.gif"><A NAME=522>&#160;</A> are updated as
+<P><A NAME=eqncgresupdate>&#160;</A><IMG ALIGN=BOTTOM SRC="_22900_equation523.gif"><P>
+The choice <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5045.gif">
+minimizes <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5047.gif"> over all possible choices for <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5049.gif"> in
+equation (<A HREF="node20.html#eqncgresupdate"><IMG ALIGN=BOTTOM ALT="gif" SRC="http://www.netlib.org/utk/icons/cross_ref_motif.gif"></A>).
+<P>
+The search directions are updated using the residuals
+<P><A NAME=eqncgdirupdate>&#160;</A><IMG ALIGN=BOTTOM SRC="_22900_equation540.gif"><P>
+where the choice <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5051.gif"> ensures
+that <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5041.gif"> and <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5055.gif"> - or equivalently,
+<IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap6695.gif"> and <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5077.gif"> - are orthogonal<A NAME=555>&#160;</A><A NAME=556>&#160;</A>. In fact, one can
+show that this choice of <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5061.gif"> makes <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5041.gif"> and <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap6695.gif"> orthogonal to
+<em>all</em> previous <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5067.gif"> and <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5069.gif"> respectively.
+<P>
+The pseudocode for the Preconditioned Conjugate Gradient Method is
+given in Figure <A HREF="node20.html#figpcg"><IMG ALIGN=BOTTOM ALT="gif" SRC="http://www.netlib.org/utk/icons/cross_ref_motif.gif"></A>. It uses a preconditioner <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8347.gif">;
+for <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5073.gif"> one obtains the unpreconditioned version of the Conjugate Gradient
+Algorithm. In that case the algorithm may be further simplified by skipping
+the ``solve'' line, and replacing <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5075.gif"> by <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5077.gif">
+(and <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5079.gif"> by <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5081.gif">).
+<P><A NAME=605>&#160;</A><A NAME=figpcg>&#160;</A><IMG ALIGN=BOTTOM SRC="_22900_figure567.gif">
+<BR><STRONG>Figure:</STRONG> The Preconditioned Conjugate Gradient Method<BR>
+<P>
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html766 HREF="node21.html#SECTION00731100000000000000"> Theory</A>
+<LI> <A NAME=tex2html767 HREF="node22.html#SECTION00731200000000000000"> Convergence</A>
+<LI> <A NAME=tex2html768 HREF="node23.html#SECTION00731300000000000000"> Implementation</A>
+<LI> <A NAME=tex2html769 HREF="node24.html#SECTION00731400000000000000"> Further references</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I> Jack Dongarra <BR>
+Mon Nov 20 08:52:54 EST 1995</I>
+</ADDRESS>
+</BODY>

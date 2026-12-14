@@ -1,0 +1,167 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!- Converted with LaTeX2HTML 0.6.4 (Tues Aug 30 1994) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds ->
+<P>
+<HEAD>
+<TITLE> Overview of the Methods</TITLE>
+<meta name="description" value=" Overview of the Methods">
+<meta name="keywords" value="report">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+</HEAD>
+<BODY><P>
+ <BR> <HR><A NAME=tex2html611 HREF="node11.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.netlib.org/utk/icons/next_motif.gif"></A> <A NAME=tex2html609 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.netlib.org/utk/icons/up_motif.gif"></A> <A NAME=tex2html603 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.netlib.org/utk/icons/previous_motif.gif"></A> <A NAME=tex2html613 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.netlib.org/utk/icons/contents_motif.gif"></A> <A NAME=tex2html614 HREF="node136.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.netlib.org/utk/icons/index_motif.gif"></A> <BR>
+<B> Next:</B> <A NAME=tex2html612 HREF="node11.html"> Stationary Iterative Methods</A>
+<B>Up:</B> <A NAME=tex2html610 HREF="node9.html"> Iterative Methods</A>
+<B> Previous:</B> <A NAME=tex2html604 HREF="node9.html"> Iterative Methods</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00710000000000000000> Overview of the Methods</A></H1>
+<P>
+<A NAME=secnonstatintrooverviews>&#160;</A>
+<P>
+Below are short descriptions of each of the methods to be discussed,
+along with brief notes on the classification of the methods in terms
+of the class of matrices for which they are most appropriate.  In
+later sections of this chapter more detailed descriptions of these
+methods are given.
+<P>
+<UL><LI> Stationary Methods
+  <UL>  <LI> Jacobi<A NAME=182>&#160;</A>.
+<P>
+The Jacobi method is based on solving for every variable locally with
+respect to the other variables; one iteration of the method
+corresponds to solving for every variable once.  The resulting method
+is easy to understand and implement, but convergence is slow.
+<P>
+  <LI> Gauss-Seidel<A NAME=183>&#160;</A>.
+<P>
+The Gauss-Seidel method is like the Jacobi method, except that it uses
+updated values as soon as they are available.
+In general, if the Jacobi method converges, the Gauss-Seidel method
+will converge faster than the Jacobi method, though still relatively
+slowly.
+<P>
+  <LI> SOR<A NAME=184>&#160;</A>.
+<P>
+Successive Overrelaxation (SOR) can be derived from the Gauss-Seidel
+method by introducing an extrapolation parameter <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap4973.gif">. For the
+optimal choice of <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap4973.gif">, SOR may converge faster than Gauss-Seidel by
+an order of magnitude.
+<P>
+  <LI> SSOR<A NAME=185>&#160;</A>.
+<P>
+Symmetric Successive Overrelaxation (SSOR) has no advantage over SOR
+as a stand-alone iterative method; however, it is useful as a
+preconditioner for nonstationary methods.
+<P>
+</UL>
+<P>
+<LI> Nonstationary Methods
+  <UL>  <LI> Conjugate Gradient (CG<A NAME=188>&#160;</A>).
+<P>
+The conjugate gradient method derives its name from the fact that it
+generates a sequence of conjugate (or orthogonal) vectors.  These
+vectors are the residuals of the iterates.  They are also the
+gradients of a quadratic functional, the minimization of which is
+equivalent to solving the linear system.  CG is an extremely effective
+method when the coefficient matrix is symmetric positive definite,
+since storage for only a limited number of vectors is required.
+<P>
+  <LI> Minimum Residual (MINRES<A NAME=189>&#160;</A>) and Symmetric LQ
+    (SYMMLQ<A NAME=190>&#160;</A>).
+<P>
+These methods are computational alternatives for CG for coefficient
+matrices that are symmetric but possibly indefinite.  SYMMLQ will
+generate the same solution iterates as CG if the coefficient matrix is
+symmetric positive definite.
+<P>
+  <LI> Conjugate Gradient on the Normal Equations<A NAME=191>&#160;</A>: CGNE<A NAME=192>&#160;</A> and CGNR<A NAME=193>&#160;</A>.
+<P>
+These methods are based on the application of the CG method to one of
+two forms of the <em>normal equations<A NAME=194>&#160;</A></em> for
+<IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8377.gif">.  CGNE solves the system <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap4721.gif"> for <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap4707.gif"> and then
+computes the solution <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8383.gif">.  CGNR solves <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap4727.gif">
+for the solution vector <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5715.gif"> where <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap4731.gif">.  When the
+coefficient matrix <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8327.gif"> is nonsymmetric and nonsingular, the normal
+equations matrices <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap6463.gif"> and <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5235.gif"> will be symmetric and positive
+definite, and hence CG can be applied.  The convergence may be slow,
+since the spectrum of the normal equations matrices will be less
+favorable than the spectrum of <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8327.gif">.
+<P>
+<LI> Generalized Minimal Residual (GMRES<A NAME=197>&#160;</A>).
+<P>
+The Generalized Minimal Residual method computes a sequence of
+orthogonal vectors (like MINRES), and combines these through a
+least-squares solve and update.  However, unlike MINRES (and CG) it
+requires storing the whole sequence, so that a large amount of storage
+is needed.  For this reason, restarted versions of this method are
+used.  In restarted versions, computation and storage costs are
+limited by specifying a fixed number of vectors to be generated.  This
+method is useful for general nonsymmetric matrices.
+<P>
+<LI> BiConjugate Gradient (BiCG<A NAME=198>&#160;</A>).
+<P>
+The Biconjugate Gradient method generates two CG-like sequences of
+vectors, one based on a system with the original coefficient
+matrix <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8327.gif">, and one on <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8387.gif">. Instead of orthogonalizing each
+sequence, they are made mutually orthogonal, or
+``bi-orthogonal''.  This method, like CG, uses
+limited storage. It is useful when the matrix is nonsymmetric and
+nonsingular; however, convergence may be irregular, and there is a
+possibility that the method will break down.  BiCG requires a
+multiplication with the coefficient matrix and with its transpose at
+each iteration.
+<P>
+  <LI> Quasi-Minimal Residual (QMR<A NAME=199>&#160;</A>).
+<P>
+The Quasi-Minimal Residual method applies a least-squares solve and
+update to the BiCG residuals, thereby smoothing out the irregular
+convergence behavior of BiCG,
+which may lead to more reliable approximations.
+In full glory, it has a look ahead strategy built in that
+avoids the BiCG breakdown.
+Even without look ahead, 
+QMR largely avoids the breakdown that can occur in BiCG.
+On the other hand, it does not effect a true minimization of either
+the error or the residual, and while it converges smoothly, it often does
+not improve on the BiCG in terms of the number of iteration
+steps.
+<P>
+  <LI> Conjugate Gradient Squared (CGS<A NAME=200>&#160;</A>).
+<P>
+The Conjugate Gradient Squared method is a variant of BiCG that
+applies the updating operations for the <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8327.gif">-sequence and the
+<IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8387.gif">-sequences both to the same vectors.  Ideally, this would double
+the convergence rate, but in practice convergence may be much more
+irregular than for BiCG,
+which may sometimes lead to unreliable results.  A practical
+advantage is that the method does not need the multiplications with
+the transpose of the coefficient matrix.
+<P>
+  <LI> Biconjugate Gradient Stabilized (Bi-CGSTAB<A NAME=201>&#160;</A>).
+<P>
+The Biconjugate Gradient Stabilized method is a variant of BiCG, like
+CGS, but using different updates for the <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8387.gif">-sequence in order to
+obtain smoother convergence than CGS.
+<P>
+  <LI> Chebyshev<A NAME=202>&#160;</A> Iteration.
+<P>
+The Chebyshev Iteration recursively determines polynomials with
+coefficients chosen to minimize the norm of the residual in a min-max
+sense.  The coefficient matrix must be positive definite and knowledge
+of the extremal eigenvalues is required.  This method has the
+advantage of requiring no inner products.
+<P>
+  </UL>
+</UL>
+<P>
+ <BR> <HR><A NAME=tex2html611 HREF="node11.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.netlib.org/utk/icons/next_motif.gif"></A> <A NAME=tex2html609 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.netlib.org/utk/icons/up_motif.gif"></A> <A NAME=tex2html603 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.netlib.org/utk/icons/previous_motif.gif"></A> <A NAME=tex2html613 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.netlib.org/utk/icons/contents_motif.gif"></A> <A NAME=tex2html614 HREF="node136.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.netlib.org/utk/icons/index_motif.gif"></A> <BR>
+<B> Next:</B> <A NAME=tex2html612 HREF="node11.html"> Stationary Iterative Methods</A>
+<B>Up:</B> <A NAME=tex2html610 HREF="node9.html"> Iterative Methods</A>
+<B> Previous:</B> <A NAME=tex2html604 HREF="node9.html"> Iterative Methods</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I> Jack Dongarra <BR>
+Mon Nov 20 08:52:54 EST 1995</I>
+</ADDRESS>
+</BODY>

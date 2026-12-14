@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!- Converted with LaTeX2HTML 0.6.4 (Tues Aug 30 1994) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds ->
+<P>
+<HEAD>
+<TITLE> MINRES and SYMMLQ</TITLE>
+<meta name="description" value=" MINRES and SYMMLQ">
+<meta name="keywords" value="report">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+</HEAD>
+<BODY><P>
+ <BR> <HR><A NAME=tex2html824 HREF="node26.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.netlib.org/utk/icons/next_motif.gif"></A> <A NAME=tex2html822 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.netlib.org/utk/icons/up_motif.gif"></A> <A NAME=tex2html816 HREF="node24.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.netlib.org/utk/icons/previous_motif.gif"></A> <A NAME=tex2html826 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.netlib.org/utk/icons/contents_motif.gif"></A> <A NAME=tex2html827 HREF="node136.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.netlib.org/utk/icons/index_motif.gif"></A> <BR>
+<B> Next:</B> <A NAME=tex2html825 HREF="node26.html"> Theory</A>
+<B>Up:</B> <A NAME=tex2html823 HREF="node19.html"> Nonstationary Iterative Methods</A>
+<B> Previous:</B> <A NAME=tex2html817 HREF="node24.html"> Further references</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00732000000000000000> MINRES and SYMMLQ</A></H2>
+<P>
+<A NAME=secminressymmlq>&#160;</A>
+<A NAME=689>&#160;</A><A NAME=690>&#160;</A>
+<P>
+The Conjugate Gradient method can be viewed as a special variant of
+the Lanczos method
+(see &#167;<A HREF="node118.html#seclanczoscg"><IMG ALIGN=BOTTOM ALT="gif" SRC="http://www.netlib.org/utk/icons/cross_ref_motif.gif"></A>) for positive definite
+symmetric systems. The MINRES
+and SYMMLQ
+methods are variants that can
+be applied to symmetric indefinite systems.
+<P>
+The vector sequences in the Conjugate Gradient method
+correspond to a
+factorization of a tridiagonal matrix similar to the coefficient
+matrix. Therefore, a breakdown<A NAME=692>&#160;</A> of the algorithm can occur
+corresponding to a zero pivot if the matrix is indefinite.
+Furthermore, for indefinite matrices the minimization property of the
+Conjugate Gradient method<A NAME=693>&#160;</A> is no longer well-defined.  The
+MINRES
+and SYMMLQ
+methods are variants of the CG method that avoid the
+<IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8337.gif">-factorization and do not suffer from breakdown.  MINRES
+minimizes
+the residual in the <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap7313.gif">-norm<A NAME=694>&#160;</A>.  SYMMLQ solves the projected
+system, but
+does not minimize anything (it keeps the residual orthogonal to all
+previous ones<A NAME=695>&#160;</A>). The convergence
+behavior of Conjugate Gradients and MINRES<A NAME=696>&#160;</A> for indefinite systems was
+analyzed by Paige, Parlett, and Van der Vorst <A HREF="node135.html#PaPaVdVapprox">[167]</A>.
+<P>
+Breakdown: The occurrence of a zero coefficient that is
+to be used as a divisor in an iterative method.
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html828 HREF="node26.html#SECTION00732100000000000000"> Theory</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I> Jack Dongarra <BR>
+Mon Nov 20 08:52:54 EST 1995</I>
+</ADDRESS>
+</BODY>

@@ -1,0 +1,213 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!- Converted with LaTeX2HTML 0.6.4 (Tues Aug 30 1994) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds ->
+<P>
+<HEAD>
+<TITLE> Computational Aspects of the Methods</TITLE>
+<meta name="description" value=" Computational Aspects of the Methods">
+<meta name="keywords" value="report">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+</HEAD>
+<BODY><P>
+ <BR> <HR><A NAME=tex2html1097 HREF="node49.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.netlib.org/utk/icons/next_motif.gif"></A> <A NAME=tex2html1095 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.netlib.org/utk/icons/up_motif.gif"></A> <A NAME=tex2html1089 HREF="node47.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.netlib.org/utk/icons/previous_motif.gif"></A> <A NAME=tex2html1099 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.netlib.org/utk/icons/contents_motif.gif"></A> <A NAME=tex2html1100 HREF="node136.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.netlib.org/utk/icons/index_motif.gif"></A> <BR>
+<B> Next:</B> <A NAME=tex2html1098 HREF="node49.html"> A short history </A>
+<B>Up:</B> <A NAME=tex2html1096 HREF="node9.html"> Iterative Methods</A>
+<B> Previous:</B> <A NAME=tex2html1090 HREF="node47.html"> Implementation</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00740000000000000000> Computational Aspects of the Methods</A></H1>
+<P>
+<A NAME=secperformance>&#160;</A>
+<P>
+Efficient solution of a linear system is largely a function of the
+proper choice of iterative method. However,
+to obtain good performance, consideration must also be given to the
+computational kernels of the method and how efficiently they can be
+executed on the target architecture. This point is of particular
+importance on parallel architectures; see &#167;<A HREF="node105.html#secparallelism"><IMG ALIGN=BOTTOM ALT="gif" SRC="http://www.netlib.org/utk/icons/cross_ref_motif.gif"></A>.
+<P>
+Iterative methods are very different from direct methods in this
+respect. The performance of direct methods, both for dense and sparse
+systems, is largely that of the factorization of the matrix. This
+operation is absent in iterative methods (although preconditioners may
+require a setup phase), and with it, iterative methods lack dense
+matrix suboperations. Since such operations can be executed at very
+high efficiency on most current computer architectures, we expect a
+lower flop rate for iterative than for direct methods. 
+(Dongarra and Van der Vorst <A HREF="node135.html#DoVDVperformance">[74]</A> give some 
+experimental results about this, and provide a benchmark code
+for iterative solvers.)
+Furthermore,
+the basic operations in iterative methods often use indirect
+addressing, depending on the data structure. Such operations also have
+a relatively low efficiency of execution.
+<P>
+However, this lower efficiency of execution does not imply anything
+about the total solution time for a given system. Furthermore,
+iterative methods are usually simpler to implement than direct
+methods, and since no full factorization has to be stored, they can
+handle much larger systems than direct methods.
+<P>
+In this section we summarize for each method
+<UL><LI> Matrix properties. Not every method will work on every problem
+type, so knowledge of matrix properties is the main criterion for
+selecting an iterative method.
+<LI> Computational kernels. Different methods involve different
+kernels, and depending on the problem or target computer architecture
+this may rule out certain methods.
+</UL>
+<P>
+<P><A NAME=1515>&#160;</A><A NAME=perf_ops_tbl>&#160;</A><IMG ALIGN=BOTTOM SRC="_22900_table1569.gif">
+<BR><STRONG>Table:</STRONG> Summary of Operations for Iteration <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap7351.gif">.
+``a/b'' means ``a'' multiplications with the matrix and ``b'' with
+its transpose.<BR>
+<P>
+<P>
+Table <A HREF="node48.html#store_tbl"><IMG ALIGN=BOTTOM ALT="gif" SRC="http://www.netlib.org/utk/icons/cross_ref_motif.gif"></A> lists the storage required for each method
+(without preconditioning). Note that we are not including the storage
+for the original
+system <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8377.gif"> and we ignore scalar storage.
+<P>
+<P><A NAME=1537>&#160;</A><A NAME=store_tbl>&#160;</A><IMG ALIGN=BOTTOM SRC="_22900_table1587.gif">
+<BR><STRONG>Table:</STRONG> Storage Requirements for the Methods in iteration <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap7351.gif">:
+ <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5353.gif"> denotes the order of the matrix.<BR>
+<P>
+<P>
+<OL><LI>  Jacobi Method
+  <UL>  <LI> Extremely easy to use, but unless the matrix is ``strongly''
+    diagonally dominant, this method is probably best only considered
+    as an introduction to iterative methods or as a preconditioner in
+    a nonstationary method.
+  <LI>  Trivial to parallelize.
+  </UL>
+<LI>  Gauss-Seidel Method
+  <UL>  <LI> Typically faster convergence than Jacobi, but in general not
+    competitive with the nonstationary methods.
+  <LI> Applicable to strictly diagonally dominant, or symmetric
+    positive definite matrices.
+  <LI> Parallelization properties depend on structure of the
+    coefficient matrix. Different orderings of the unknowns have
+    different degrees of parallelism; multi-color orderings may give
+    almost full parallelism.
+  <LI> This is a special case of the SOR method, obtained by
+    choosing <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap4917.gif">.
+  </UL>
+<LI> Successive Over-Relaxation (SOR)
+  <UL>  <LI> Accelerates convergence of Gauss-Seidel (<IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5841.gif">, <em>over</em>-relaxation); may yield convergence when Gauss-Seidel fails
+    (<IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5843.gif">, <em>under</em>-relaxation).
+  <LI> Speed of convergence depends critically on <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap4973.gif">; the
+    optimal value for <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap4973.gif"> may be estimated from the spectral
+    radius of the Jacobi iteration matrix under certain conditions.
+  <LI> Parallelization properties are the same as those of the
+    Gauss-Seidel method.
+  </UL>
+<LI>  Conjugate Gradient (CG)
+  <UL>  <LI> Applicable to symmetric positive definite systems.
+  <LI> Speed of convergence depends on the condition number; if
+    extremal eigenvalues are well-separated then superlinear
+    convergence behavior can result.
+  <LI> Inner products act as synchronization points in a parallel
+    environment.
+  <LI> Further parallel properties are largely independent of the
+    coefficient matrix, but depend strongly on the structure the
+    preconditioner.
+  </UL>
+<LI>  Generalized Minimal Residual (GMRES)
+  <UL>  <LI> Applicable to  nonsymmetric matrices.
+  <LI> GMRES leads to the smallest residual for a fixed number of
+    iteration steps, but these steps become increasingly expensive.
+  <LI> In order to limit the increasing storage requirements and work
+    per iteration step, restarting is necessary. When to do so depends
+    on <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8327.gif"> and the right-hand side; it requires skill and experience.
+  <LI> GMRES requires only matrix-vector products with the
+    coefficient matrix.
+  <LI> The number of inner products grows linearly with the iteration
+    number, up to the restart point. In an implementation based on a
+    simple Gram-Schmidt process the inner products are independent, so
+    together they imply only one synchronization point.  A more stable
+    implementation based on modified Gram-Schmidt orthogonalization
+    has one synchronization point per inner product.
+  </UL>
+<LI>  Biconjugate Gradient (BiCG)
+  <UL>  <LI> Applicable to nonsymmetric matrices.
+  <LI> Requires matrix-vector products with the coefficient matrix
+    and its transpose. This disqualifies the method for cases where
+    the matrix is only  given implicitly as an operator, since usually no
+    corresponding transpose operator is available in such cases.
+  <LI> Parallelization properties are similar to those for CG; the
+    two matrix vector products (as well as the preconditioning steps)
+    are independent, so they can be done in parallel, or their
+    communication stages can be packaged.
+  </UL>
+<LI>  Quasi-Minimal Residual (QMR)
+  <UL>  <LI> Applicable to nonsymmetric matrices.
+  <LI> Designed to avoid the irregular convergence behavior of BiCG,
+    it avoids one of the two breakdown situations of BiCG.
+  <LI> If BiCG makes significant progress in one iteration step, then
+    QMR delivers about the same result at the same step. But when BiCG
+    temporarily stagnates or diverges, QMR may still further reduce
+    the residual, albeit very slowly.
+  <LI> Computational costs per iteration are similar to BiCG, but slightly
+    higher. The method requires the transpose matrix-vector product.
+  <LI> Parallelization properties are as for BiCG.
+  </UL>
+<LI>  Conjugate Gradient Squared (CGS)
+  <UL>  <LI> Applicable to nonsymmetric matrices.
+  <LI>  Converges (diverges) typically about twice as fast as BiCG.
+  <LI> Convergence behavior is often quite irregular, which may lead
+    to a loss of accuracy in the updated residual. 
+  <LI> Computational costs per iteration are similar to BiCG, but the
+    method doesn't require the transpose matrix.
+  <LI> Unlike BiCG, the two matrix-vector products are not
+    independent, so the number of synchronization points in a parallel
+    environment is larger.
+  </UL>
+<LI>  Biconjugate Gradient Stabilized (Bi-CGSTAB)
+  <UL>  <LI> Applicable to nonsymmetric matrices.
+  <LI> Computational costs per iteration are similar to BiCG and CGS, 
+    but the method doesn't require the transpose matrix.
+  <LI> An alternative for CGS that avoids the irregular convergence
+    patterns of CGS while maintaining about the same speed of
+    convergence; as a result we often observe less loss of accuracy in
+    the updated residual.
+  </UL>
+<LI>  Chebyshev Iteration
+  <UL>  <LI> Applicable to nonsymmetric matrices (but presented in this
+    book only for the symmetric case).
+  <LI> This method requires some explicit knowledge of the spectrum
+    (or field of values); in the symmetric case the iteration
+    parameters are easily obtained from the two extremal eigenvalues,
+    which can be estimated either directly from the matrix, or from
+    applying a few iterations of the Conjugate Gradient Method.
+  <LI> The computational structure is similar to that of CG, but
+    there are no synchronization points.
+  <LI> The Adaptive Chebyshev method can be used in combination with
+    methods as CG or GMRES, to continue the iteration once suitable
+    bounds on the spectrum have been obtained from these methods.
+  </UL>
+</OL>
+<P>
+Selecting the ``best'' method for a given class of problems is largely
+a matter of trial and error. It also depends on how much storage one
+has available (GMRES), on the availability of <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8387.gif"> (BiCG and QMR),
+and on how expensive the matrix vector products (and Solve steps with
+<IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8347.gif">) are in comparison to <tt>SAXPY</tt>s and inner products. If these matrix
+vector products are relatively expensive, and if sufficient storage is
+available then it may be attractive to use GMRES and delay restarting
+as much as possible.
+<P>
+Table <A HREF="node48.html#perf_ops_tbl"><IMG ALIGN=BOTTOM ALT="gif" SRC="http://www.netlib.org/utk/icons/cross_ref_motif.gif"></A> shows the type of operations performed per
+iteration.  Based on the particular problem or data structure, the
+user may observe that a particular operation could be performed more
+efficiently.
+<P>
+<BR> <HR><A NAME=tex2html1097 HREF="node49.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.netlib.org/utk/icons/next_motif.gif"></A> <A NAME=tex2html1095 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.netlib.org/utk/icons/up_motif.gif"></A> <A NAME=tex2html1089 HREF="node47.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.netlib.org/utk/icons/previous_motif.gif"></A> <A NAME=tex2html1099 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.netlib.org/utk/icons/contents_motif.gif"></A> <A NAME=tex2html1100 HREF="node136.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.netlib.org/utk/icons/index_motif.gif"></A> <BR>
+<B> Next:</B> <A NAME=tex2html1098 HREF="node49.html"> A short history </A>
+<B>Up:</B> <A NAME=tex2html1096 HREF="node9.html"> Iterative Methods</A>
+<B> Previous:</B> <A NAME=tex2html1090 HREF="node47.html"> Implementation</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I> Jack Dongarra <BR>
+Mon Nov 20 08:52:54 EST 1995</I>
+</ADDRESS>
+</BODY>

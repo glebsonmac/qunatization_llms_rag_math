@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!- Converted with LaTeX2HTML 0.6.4 (Tues Aug 30 1994) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds ->
+<P>
+<HEAD>
+<TITLE> Generalized Minimal Residual (GMRES)</TITLE>
+<meta name="description" value=" Generalized Minimal Residual (GMRES)">
+<meta name="keywords" value="report">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+</HEAD>
+<BODY><P>
+ <BR> <HR><A NAME=tex2html870 HREF="node30.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.netlib.org/utk/icons/next_motif.gif"></A> <A NAME=tex2html868 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.netlib.org/utk/icons/up_motif.gif"></A> <A NAME=tex2html862 HREF="node28.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.netlib.org/utk/icons/previous_motif.gif"></A> <A NAME=tex2html872 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.netlib.org/utk/icons/contents_motif.gif"></A> <A NAME=tex2html873 HREF="node136.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.netlib.org/utk/icons/index_motif.gif"></A> <BR>
+<B> Next:</B> <A NAME=tex2html871 HREF="node30.html"> Theory</A>
+<B>Up:</B> <A NAME=tex2html869 HREF="node19.html"> Nonstationary Iterative Methods</A>
+<B> Previous:</B> <A NAME=tex2html863 HREF="node28.html"> Theory</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00734000000000000000> Generalized Minimal Residual (GMRES)</A></H2>
+<P>
+<A NAME=secgmres>&#160;</A>
+<A NAME=801>&#160;</A>
+<P>
+The Generalized Minimal Residual method <A HREF="node135.html#SaScgmres">[189]</A>
+is an extension of MINRES
+(which is only applicable to symmetric systems) to unsymmetric
+systems.  Like MINRES, it generates a sequence of orthogonal vectors,
+but in the absence of symmetry this can no longer be done with short
+recurrences; instead, all previously computed vectors in the
+orthogonal sequence have to be retained.  For this reason,
+``restarted<A NAME=803>&#160;</A>'' versions of the method are used.
+<P>
+In the Conjugate Gradient method, the residuals form an orthogonal
+basis
+for the space <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5243.gif">. In GMRES, this
+basis is formed explicitly:
+<P><IMG ALIGN=BOTTOM SRC="_22900_tabbing808.gif"><P>
+The reader may recognize this as a modified Gram-Schmidt
+orthogonalization.
+Applied to the Krylov
+sequence
+<IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5253.gif"> this orthogonalization
+is called the ``Arnoldi method'' <A HREF="node135.html#Arminimizediterations">[6]</A>.
+The inner product coefficients <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5255.gif"> and
+<IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5257.gif"> are stored in an upper Hessenberg matrix.
+<P>
+The GMRES iterates are constructed as
+<P><IMG ALIGN=BOTTOM SRC="_22900_displaymath827.gif"><P>
+where the coefficients <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5259.gif">  have been chosen to minimize the residual
+norm <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5261.gif">.  The GMRES algorithm has the property that this
+residual norm can be computed without the iterate having been formed.
+Thus, the expensive action of forming the iterate can be postponed
+until the residual norm is deemed small enough.
+<P>
+The pseudocode for the restarted
+GMRES(<IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5373.gif">) algorithm with preconditioner <IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap8347.gif"> is given in 
+Figure <A HREF="node29.html#figpgmres"><IMG ALIGN=BOTTOM ALT="gif" SRC="http://www.netlib.org/utk/icons/cross_ref_motif.gif"></A>.
+<P><A NAME=880>&#160;</A><A NAME=figpgmres>&#160;</A><IMG ALIGN=BOTTOM SRC="_22900_figure835.gif">
+<BR><STRONG>Figure:</STRONG> The Preconditioned GMRES<IMG ALIGN=BOTTOM SRC="_22900_tex2html_wrap5347.gif"> Method<BR>
+<P>
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html874 HREF="node30.html#SECTION00734100000000000000"> Theory</A>
+<LI> <A NAME=tex2html875 HREF="node31.html#SECTION00734200000000000000"> Implementation</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I> Jack Dongarra <BR>
+Mon Nov 20 08:52:54 EST 1995</I>
+</ADDRESS>
+</BODY>
