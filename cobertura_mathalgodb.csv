@@ -1,34 +1,34 @@
-metodo,id,rotulo,resolve,link,pagina_confere
-gradiente conjugado,CG,Conjugate Gradients,Symmetric Positive-Definite Linear Problem,https://mathalgodb.mardi4nfdi.de/object/al:CG,ok
-gradiente conjugado,PCG,Preconditioned Conjugate Gradients,Symmetric Positive-Definite Linear Problem,https://mathalgodb.mardi4nfdi.de/object/al:PCG,ok
-gradiente conjugado,SparseConjugateGradient,Conjugate Gradient (CG) for sparse symmetric positive definite systems,Problem Class: Symmetric positive definite (SPD) linear systems,https://mathalgodb.mardi4nfdi.de/object/al:SparseConjugateGradient,ok
-MINRES,MINRES,Minimal Residual Method,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:MINRES,ok
-GMRES,GMRES,Generalized Minimal Residual,Linear system of equations (Ax=b); Problem Class: Linear systems Ax = b (general dense or sparse),https://mathalgodb.mardi4nfdi.de/object/al:GMRES,ok
-BiCGSTAB,BICGSTAB,Biconjugate Gradients Stabilized,Linear system of equations (Ax=b); Symmetric Positive-Definite Linear Problem,https://mathalgodb.mardi4nfdi.de/object/al:BICGSTAB,ok
-BiCGSTAB,BICGSTAB2,Biconjugate Gradients Stabilized (2),Linear system of equations (Ax=b); Symmetric Positive-Definite Linear Problem,https://mathalgodb.mardi4nfdi.de/object/al:BICGSTAB2,ok
-BiCGSTAB,BICGSTABl,Biconjugate Gradients Stabilized (l),Linear system of equations (Ax=b); Symmetric Positive-Definite Linear Problem,https://mathalgodb.mardi4nfdi.de/object/al:BICGSTABl,ok
-BiCGSTAB,BiCGSTAB,BiCGSTAB (stabilized BiCG) for improved smooth convergence on nonsymmetric systems,Problem Class: Linear systems Ax = b (general dense or sparse),https://mathalgodb.mardi4nfdi.de/object/al:BiCGSTAB,falhou
-LU com pivoteamento,BandDiagonalSolver,Gaussian/LU factorization specialized to band-diagonal matrices,Problem Class: Band-diagonal linear systems,https://mathalgodb.mardi4nfdi.de/object/al:BandDiagonalSolver,ok
-LU com pivoteamento,GaussianEliminationBacksubstitution,Classical Gaussian elimination with pivoting plus back-substitution for dense linear systems,Problem Class: Linear systems Ax = b (general dense or sparse),https://mathalgodb.mardi4nfdi.de/object/al:GaussianEliminationBacksubstitution,ok
-LU com pivoteamento,LU,LU decomposition,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:LU,ok
-LU com pivoteamento,LUDecompositionPartialPivoting,LU decomposition with (partial) pivoting for solving Ax=b and computing determinants,Problem Class: Linear systems Ax = b (general dense or sparse),https://mathalgodb.mardi4nfdi.de/object/al:LUDecompositionPartialPivoting,ok
-LU com pivoteamento,LUcro,Crout Inner Product Gaussian Elimination,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:LUcro,ok
-LU com pivoteamento,LUdoo,Doolitle Inner Product Gaussian Elimination,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:LUdoo,ok
-LU com pivoteamento,LUgaxpy,Gaxpy Gaussian Elimination,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:LUgaxpy,ok
-LU com pivoteamento,LUouter,Outer Product Gaussian Elimination,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:LUouter,ok
-Cholesky,CHOL,Cholesky Decomposition,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:CHOL,ok
-Cholesky,CHOLgaxpy,Gaxpy Cholesky Factorization,Linear system of equations (Ax=b); Symmetric Positive-Definite Linear Problem,https://mathalgodb.mardi4nfdi.de/object/al:CHOLgaxpy,ok
-Cholesky,CHOLouter,Outer Product Cholesky Factorization,Linear system of equations (Ax=b); Symmetric Positive-Definite Linear Problem,https://mathalgodb.mardi4nfdi.de/object/al:CHOLouter,ok
-Cholesky,CholeskyDecomposition,Cholesky (LL^T) factorization for SPD matrices,Problem Class: Symmetric positive definite (SPD) linear systems,https://mathalgodb.mardi4nfdi.de/object/al:CholeskyDecomposition,ok
-algoritmo de Thomas,TridiagonalThomasAlgorithm,Thomas algorithm (tridiagonal matrix algorithm) for O(n) solution of tridiagonal systems,Problem Class: Tridiagonal linear systems,https://mathalgodb.mardi4nfdi.de/object/al:TridiagonalThomasAlgorithm,ok
-solver de banda,BandDiagonalSolver,Gaussian/LU factorization specialized to band-diagonal matrices,Problem Class: Band-diagonal linear systems,https://mathalgodb.mardi4nfdi.de/object/al:BandDiagonalSolver,ok
-QR,QR,QR Decomposition,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:QR,ok
-QR,QRDecomposition,QR decomposition (Householder/Givens) for least-squares and rank-revealing factorizations,Problem Class: Linear least-squares problems and pseudoinverses,https://mathalgodb.mardi4nfdi.de/object/al:QRDecomposition,ok
-QR,QRgr,QR Decomposition via Givens Rotations,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:QRgr,ok
-QR,QRgs,QR Decomposition via Gram-Schmidt,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:QRgs,ok
-QR,QRhr,QR Decomposition via Householder Reflections,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:QRhr,ok
-QR,QRmf,Multifrontal QR Decomposition,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:QRmf,ok
-QR,QRmgs,QR Decomposition via Modified Gram-Schmidt,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:QRmgs,ok
-QR,QRrs,QR Decomposition via Rutishauser-Schwarz,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:QRrs,ok
-SVD,SingularValueDecomposition,"Singular Value Decomposition (SVD) for least-squares, pseudoinverses, and low-rank analysis",Problem Class: Linear least-squares problems and pseudoinverses,https://mathalgodb.mardi4nfdi.de/object/al:SingularValueDecomposition,ok
-solver direto esparso,QRmf,Multifrontal QR Decomposition,Linear system of equations (Ax=b),https://mathalgodb.mardi4nfdi.de/object/al:QRmf,ok
+"metodo","id","rotulo","resolve","link","pagina_confere"
+"gradiente conjugado","CG","Conjugate Gradients","Symmetric Positive-Definite Linear Problem","https://mathalgodb.mardi4nfdi.de/object/al:CG","ok"
+"gradiente conjugado","PCG","Preconditioned Conjugate Gradients","Symmetric Positive-Definite Linear Problem","https://mathalgodb.mardi4nfdi.de/object/al:PCG","ok"
+"gradiente conjugado","SparseConjugateGradient","Conjugate Gradient (CG) for sparse symmetric positive definite systems","Problem Class: Symmetric positive definite (SPD) linear systems","https://mathalgodb.mardi4nfdi.de/object/al:SparseConjugateGradient","ok"
+"MINRES","MINRES","Minimal Residual Method","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:MINRES","ok"
+"GMRES","GMRES","Generalized Minimal Residual","Linear system of equations (Ax=b); Problem Class: Linear systems Ax = b (general dense or sparse)","https://mathalgodb.mardi4nfdi.de/object/al:GMRES","ok"
+"BiCGSTAB","BICGSTAB","Biconjugate Gradients Stabilized","Linear system of equations (Ax=b); Symmetric Positive-Definite Linear Problem","https://mathalgodb.mardi4nfdi.de/object/al:BICGSTAB","ok"
+"BiCGSTAB","BICGSTAB2","Biconjugate Gradients Stabilized (2)","Linear system of equations (Ax=b); Symmetric Positive-Definite Linear Problem","https://mathalgodb.mardi4nfdi.de/object/al:BICGSTAB2","ok"
+"BiCGSTAB","BICGSTABl","Biconjugate Gradients Stabilized (l)","Linear system of equations (Ax=b); Symmetric Positive-Definite Linear Problem","https://mathalgodb.mardi4nfdi.de/object/al:BICGSTABl","ok"
+"BiCGSTAB","BiCGSTAB","BiCGSTAB (stabilized BiCG) for improved smooth convergence on nonsymmetric systems","Problem Class: Linear systems Ax = b (general dense or sparse)","https://mathalgodb.mardi4nfdi.de/object/al:BiCGSTAB","falhou"
+"LU com pivoteamento","BandDiagonalSolver","Gaussian/LU factorization specialized to band-diagonal matrices","Problem Class: Band-diagonal linear systems","https://mathalgodb.mardi4nfdi.de/object/al:BandDiagonalSolver","ok"
+"LU com pivoteamento","GaussianEliminationBacksubstitution","Classical Gaussian elimination with pivoting plus back-substitution for dense linear systems","Problem Class: Linear systems Ax = b (general dense or sparse)","https://mathalgodb.mardi4nfdi.de/object/al:GaussianEliminationBacksubstitution","ok"
+"LU com pivoteamento","LU","LU decomposition","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:LU","ok"
+"LU com pivoteamento","LUDecompositionPartialPivoting","LU decomposition with (partial) pivoting for solving Ax=b and computing determinants","Problem Class: Linear systems Ax = b (general dense or sparse)","https://mathalgodb.mardi4nfdi.de/object/al:LUDecompositionPartialPivoting","ok"
+"LU com pivoteamento","LUcro","Crout Inner Product Gaussian Elimination","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:LUcro","ok"
+"LU com pivoteamento","LUdoo","Doolitle Inner Product Gaussian Elimination","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:LUdoo","ok"
+"LU com pivoteamento","LUgaxpy","Gaxpy Gaussian Elimination","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:LUgaxpy","ok"
+"LU com pivoteamento","LUouter","Outer Product Gaussian Elimination","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:LUouter","ok"
+"Cholesky","CHOL","Cholesky Decomposition","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:CHOL","ok"
+"Cholesky","CHOLgaxpy","Gaxpy Cholesky Factorization","Linear system of equations (Ax=b); Symmetric Positive-Definite Linear Problem","https://mathalgodb.mardi4nfdi.de/object/al:CHOLgaxpy","ok"
+"Cholesky","CHOLouter","Outer Product Cholesky Factorization","Linear system of equations (Ax=b); Symmetric Positive-Definite Linear Problem","https://mathalgodb.mardi4nfdi.de/object/al:CHOLouter","ok"
+"Cholesky","CholeskyDecomposition","Cholesky (LL^T) factorization for SPD matrices","Problem Class: Symmetric positive definite (SPD) linear systems","https://mathalgodb.mardi4nfdi.de/object/al:CholeskyDecomposition","ok"
+"algoritmo de Thomas","TridiagonalThomasAlgorithm","Thomas algorithm (tridiagonal matrix algorithm) for O(n) solution of tridiagonal systems","Problem Class: Tridiagonal linear systems","https://mathalgodb.mardi4nfdi.de/object/al:TridiagonalThomasAlgorithm","ok"
+"solver de banda","BandDiagonalSolver","Gaussian/LU factorization specialized to band-diagonal matrices","Problem Class: Band-diagonal linear systems","https://mathalgodb.mardi4nfdi.de/object/al:BandDiagonalSolver","ok"
+"QR","QR","QR Decomposition","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:QR","ok"
+"QR","QRDecomposition","QR decomposition (Householder/Givens) for least-squares and rank-revealing factorizations","Problem Class: Linear least-squares problems and pseudoinverses","https://mathalgodb.mardi4nfdi.de/object/al:QRDecomposition","ok"
+"QR","QRgr","QR Decomposition via Givens Rotations","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:QRgr","ok"
+"QR","QRgs","QR Decomposition via Gram-Schmidt","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:QRgs","ok"
+"QR","QRhr","QR Decomposition via Householder Reflections","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:QRhr","ok"
+"QR","QRmf","Multifrontal QR Decomposition","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:QRmf","ok"
+"QR","QRmgs","QR Decomposition via Modified Gram-Schmidt","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:QRmgs","ok"
+"QR","QRrs","QR Decomposition via Rutishauser-Schwarz","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:QRrs","ok"
+"SVD","SingularValueDecomposition","Singular Value Decomposition (SVD) for least-squares, pseudoinverses, and low-rank analysis","Problem Class: Linear least-squares problems and pseudoinverses","https://mathalgodb.mardi4nfdi.de/object/al:SingularValueDecomposition","ok"
+"solver direto esparso","QRmf","Multifrontal QR Decomposition","Linear system of equations (Ax=b)","https://mathalgodb.mardi4nfdi.de/object/al:QRmf","ok"

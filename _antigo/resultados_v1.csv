@@ -1,0 +1,497 @@
+modelo,quantizacao,condicao,id,area,dificuldade,resposta,tempo_s,tokens_prompt,tokens_resposta,arquivo_gguf,data_hora,resposta_bruta
+Qwen3-0.6B,F16,sem_busca,LS-01,sistemas_lineares,a,"Método: **Método de Gauss-Seidel**  
+Por quê: O método de Gauss-Seidel é eficiente para resolver sistemas lineares com matrizes esparsas e positivas definidas, especialmente quando a matriz é muito grande (10^5). Ele é uma solução iterativa e pode ser mais eficiente em comparação com métodos como Jacobi ou Newton-Raphson.  
+Como usar: ```python
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.linalg import spsolve
+
+# Carregar a matriz esparsa
+A = csr_matrix([[1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                 [0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+                 [0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+                 [0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+                 [0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+                 [0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+                 [0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+                 [0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+                 [0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+                 [0, 0, 0, 0, 0, 0, 0, 0, 0, 1]])
+
+# Definir o vetor b
+b = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+
+# Resolver o sistema Ax = b
+x = spsolve(A, b)
+
+# Mostrar a solução
+x
+```
+Cuidados: A matriz esparsa deve ser carregada com o formato `csr_matrix` para garantir eficiência. Além disso, é importante verificar que o sistema tenha soluções reais e que o método converge rapidamente.",14.69,172,560,Qwen_Qwen3-0.6B-bf16.gguf,2026-12-07 20:44:04,"<think>
+
+</think>
+
+Método: **Método de Gauss-Seidel**  
+Por quê: O método de Gauss-Seidel é eficiente para resolver sistemas lineares com matrizes esparsas e positivas definidas, especialmente quando a matriz é muito grande (10^5). Ele é uma solução iterativa e pode ser mais eficiente em comparação com métodos como Jacobi ou Newton-Raphson.  
+Como usar: ```python
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.linalg import spsolve
+
+# Carregar a matriz esparsa
+A = csr_matrix([[1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                 [0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+                 [0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+                 [0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+                 [0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+                 [0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+                 [0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+                 [0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+                 [0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+                 [0, 0, 0, 0, 0, 0, 0, 0, 0, 1]])
+
+# Definir o vetor b
+b = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+
+# Resolver o sistema Ax = b
+x = spsolve(A, b)
+
+# Mostrar a solução
+x
+```
+Cuidados: A matriz esparsa deve ser carregada com o formato `csr_matrix` para garantir eficiência. Além disso, é importante verificar que o sistema tenha soluções reais e que o método converge rapidamente."
+Qwen3-0.6B,F16,sem_busca,EDO-01,edo,b,"Método: Runge-Kutta de 4ª ordem  
+Por quê: A regra de Runge-Kutta de 4ª ordem é uma das mais precisas e robustas para integrar equações diferenciais ordinárias, especialmente quando a constante de velocidade é muito diferente. Ela considera quatro passos consecutivos e é especialmente útil para equações com valores extremos.  
+Como usar: ```import numpy as np  
+from scipy.integrate import solve_ivp  
+# Definição da equação diferencial  
+def f(t, y):  
+    return [y[0], y[1]]  
+# Definição dos parâmetros  
+t0, y0 = 0.0, 1.0  
+t_span = [0.0, 10.0]  
+# Solução  
+sol = solve_ivp(f, t_span, [1.0, 0.0], t_eval=[0.0, 10.0])  
+# Exibindo resultados  
+sol.y```  
+Cuidados: A precisão depende do tamanho do passo, e para valores extremos, é importante usar um passo pequeno (por exemplo, 0.01) para garantir que a solução seja acurada.",7.03,186,277,Qwen_Qwen3-0.6B-bf16.gguf,2026-12-07 20:44:11,"<think>
+
+</think>
+
+Método: Runge-Kutta de 4ª ordem  
+Por quê: A regra de Runge-Kutta de 4ª ordem é uma das mais precisas e robustas para integrar equações diferenciais ordinárias, especialmente quando a constante de velocidade é muito diferente. Ela considera quatro passos consecutivos e é especialmente útil para equações com valores extremos.  
+Como usar: ```import numpy as np  
+from scipy.integrate import solve_ivp  
+# Definição da equação diferencial  
+def f(t, y):  
+    return [y[0], y[1]]  
+# Definição dos parâmetros  
+t0, y0 = 0.0, 1.0  
+t_span = [0.0, 10.0]  
+# Solução  
+sol = solve_ivp(f, t_span, [1.0, 0.0], t_eval=[0.0, 10.0])  
+# Exibindo resultados  
+sol.y```  
+Cuidados: A precisão depende do tamanho do passo, e para valores extremos, é importante usar um passo pequeno (por exemplo, 0.01) para garantir que a solução seja acurada."
+Qwen3-0.6B,F16,sem_busca,LS-02,sistemas_lineares,c,"Método: **Método de Gauss-Seidel**  
+Por quê: O método de Gauss-Seidel é uma técnica numérica que é eficiente para resolver sistemas lineares com matrizes densas e lados direitos diferentes. Ele é especialmente útil para problemas com grande dimensão e é capaz de iterar iterativamente, o que é importante para sistemas com grande número de variáveis.  
+Como usar: ```python  
+import numpy as np  
+from scipy.sparse import csr_matrix  
+from scipy.sparse.linalg import spsolve  
+
+# Definir a matriz densa 500x500  
+A = np.random.rand(500, 500)  
+
+# Definir os lados direitos diferentes  
+b = np.random.rand(500)  
+
+# Resolver o sistema  
+solution = spsolve(csr_matrix(A), csr_matrix(b))  
+solution  
+```  
+Cuidados: O método de Gauss-Seidel pode ser instável se os lados direitos forem muito diferentes ou se a matriz for muito densa. É importante garantir que os lados direitos sejam compatíveis com a solução e que a convergência seja otimizada.",6.42,169,254,Qwen_Qwen3-0.6B-bf16.gguf,2026-12-07 20:44:17,"<think>
+
+</think>
+
+Método: **Método de Gauss-Seidel**  
+Por quê: O método de Gauss-Seidel é uma técnica numérica que é eficiente para resolver sistemas lineares com matrizes densas e lados direitos diferentes. Ele é especialmente útil para problemas com grande dimensão e é capaz de iterar iterativamente, o que é importante para sistemas com grande número de variáveis.  
+Como usar: ```python  
+import numpy as np  
+from scipy.sparse import csr_matrix  
+from scipy.sparse.linalg import spsolve  
+
+# Definir a matriz densa 500x500  
+A = np.random.rand(500, 500)  
+
+# Definir os lados direitos diferentes  
+b = np.random.rand(500)  
+
+# Resolver o sistema  
+solution = spsolve(csr_matrix(A), csr_matrix(b))  
+solution  
+```  
+Cuidados: O método de Gauss-Seidel pode ser instável se os lados direitos forem muito diferentes ou se a matriz for muito densa. É importante garantir que os lados direitos sejam compatíveis com a solução e que a convergência seja otimizada."
+Qwen3-0.6B,F16,texto,LS-01,sistemas_lineares,a,"Método: **Conjugate Gradient (CG)**  
+Por quê: O método CG é ideal para resolver sistemas lineares de ordem 10^5 com matrizes esparsas e positivas definidas, pois tem um custo de operação de ordem O(nnz) e é eficiente para problemas com grande dimensão.  
+Como usar: ```python  
+import numpy as np  
+A = np.array([[1, 0, 0, ..., 0],  
+              [0, 1, 0, ..., 0],  
+              ...])  
+b = np.array([1, 2, 3, ..., 100000])  
+x = np.linalg.solve(A, b)  
+```  
+Cuidados: A matriz esparsa deve ser inicializada com valores positivos para garantir convergência. A implementação com SciPy ou NumPy é recomendada.",5.75,618,198,Qwen_Qwen3-0.6B-bf16.gguf,2026-12-07 20:44:23,"<think>
+
+</think>
+
+Método: **Conjugate Gradient (CG)**  
+Por quê: O método CG é ideal para resolver sistemas lineares de ordem 10^5 com matrizes esparsas e positivas definidas, pois tem um custo de operação de ordem O(nnz) e é eficiente para problemas com grande dimensão.  
+Como usar: ```python  
+import numpy as np  
+A = np.array([[1, 0, 0, ..., 0],  
+              [0, 1, 0, ..., 0],  
+              ...])  
+b = np.array([1, 2, 3, ..., 100000])  
+x = np.linalg.solve(A, b)  
+```  
+Cuidados: A matriz esparsa deve ser inicializada com valores positivos para garantir convergência. A implementação com SciPy ou NumPy é recomendada."
+Qwen3-0.6B,F16,texto,EDO-01,edo,b,"Método: Explicit RK31 stiff  
+Por quê: O método RK31 stiff é um método de integração explicita que pode ser usado para resolver problemas de valores iniciais com constantes de velocidade que diferem por ordens de grandeza. Ele é especialmente útil quando o problema tem uma resposta contínua e a precisão é importante.  
+Como usar: ```import numpy as np; from scipy.integrate import rk31; t0, y0 = 0.0, 0.0; y = rk31(t0, y0, t, h, ...);```  
+Cuidados: O método RK31 stiff pode ser mais sensível a valores iniciais pequenos, e é recomendado para problemas com valores iniciais que não são muito variados.",4.6,289,175,Qwen_Qwen3-0.6B-bf16.gguf,2026-12-07 20:44:28,"<think>
+
+</think>
+
+Método: Explicit RK31 stiff  
+Por quê: O método RK31 stiff é um método de integração explicita que pode ser usado para resolver problemas de valores iniciais com constantes de velocidade que diferem por ordens de grandeza. Ele é especialmente útil quando o problema tem uma resposta contínua e a precisão é importante.  
+Como usar: ```import numpy as np; from scipy.integrate import rk31; t0, y0 = 0.0, 0.0; y = rk31(t0, y0, t, h, ...);```  
+Cuidados: O método RK31 stiff pode ser mais sensível a valores iniciais pequenos, e é recomendado para problemas com valores iniciais que não são muito variados."
+Qwen3-0.6B,F16,texto,LS-02,sistemas_lineares,c,"Método: Iterativo refinement  
+Por quê: Este método ajuda a resolver sistemas lineares com maior precisão, especialmente em casos onde a solução inicial não é suficiente. Ele itera sobre a solução atual, ajustando-a para melhorar a precisão do resultado.  
+Como usar: ```python  
+import numpy as np  
+A = np.random.rand(500, 500)  
+b = np.random.rand(500)  
+x = np.linalg.solve(A, b)  
+```  
+Cuidados: A precisão do método depende do valor de b e da matriz A. Para matrices densas, é recomendado usar métodos como o iterativo refinement para garantir resultados precisos.",4.71,734,155,Qwen_Qwen3-0.6B-bf16.gguf,2026-12-07 20:44:33,"<think>
+
+</think>
+
+Método: Iterativo refinement  
+Por quê: Este método ajuda a resolver sistemas lineares com maior precisão, especialmente em casos onde a solução inicial não é suficiente. Ele itera sobre a solução atual, ajustando-a para melhorar a precisão do resultado.  
+Como usar: ```python  
+import numpy as np  
+A = np.random.rand(500, 500)  
+b = np.random.rand(500)  
+x = np.linalg.solve(A, b)  
+```  
+Cuidados: A precisão do método depende do valor de b e da matriz A. Para matrices densas, é recomendado usar métodos como o iterativo refinement para garantir resultados precisos."
+Qwen3-0.6B,F16,grafo,LS-01,sistemas_lineares,a,"Método: **Conjugate Gradient (CG)**  
+Por quê: O método CG é ideal para resolver sistemas lineares de ordem 10^5 com matrizes esparsas e simétricas positivas definidas, pois tem per-iteration cost de O(nnz) e é escalável para grandes matrizes.  
+Como usar: ```python  
+import numpy as np  
+A = np.array([[1, 0, 0, ..., 0], ...])  
+b = np.array([1, 2, 3, ..., 100000])  
+x = np.linalg.solve(A, b)  
+```  
+Cuidados: A matriz esparsa deve ser inicializada com valores positivos para garantir convergência. A implementação em SciPy ou NumPy é recomendada.",5.8,981,178,Qwen_Qwen3-0.6B-bf16.gguf,2026-12-07 20:44:38,"<think>
+
+</think>
+
+Método: **Conjugate Gradient (CG)**  
+Por quê: O método CG é ideal para resolver sistemas lineares de ordem 10^5 com matrizes esparsas e simétricas positivas definidas, pois tem per-iteration cost de O(nnz) e é escalável para grandes matrizes.  
+Como usar: ```python  
+import numpy as np  
+A = np.array([[1, 0, 0, ..., 0], ...])  
+b = np.array([1, 2, 3, ..., 100000])  
+x = np.linalg.solve(A, b)  
+```  
+Cuidados: A matriz esparsa deve ser inicializada com valores positivos para garantir convergência. A implementação em SciPy ou NumPy é recomendada."
+Qwen3-0.6B,F16,grafo,EDO-01,edo,b,"Método: **Explicit RK31 stiff**
+
+Por quê: O método RK31 stiff é um tipo de método de Runge-Kutta explicito, que é eficiente para resolver problemas com valores de constante de velocidade que variam por ordens de grandeza muito grandes. Ele é especialmente útil em simulações onde a precisão é crítica.
+
+Como usar:  
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+
+# Definição dos parâmetros
+t0, y0, y1, y2 = 0.0, 0.0, 0.0, 0.0
+dt = 0.001  # Passo mínimo
+
+# Definição da função de integração
+def f(t, y):
+    return [y1, y2, y0]
+
+# Solução do problema
+sol = solve_ivp(f, [t0, y0], [y1, y2], y0, t0, dt, method='RK31')
+
+# Exibindo os resultados
+sol.t
+sol.y
+```
+
+Cuidados:  
+- O método RK31 stiff é específico para problemas com valores de constante de velocidade muito grandes, e pode ser menos eficiente em problemas com valores menores.  
+- É importante garantir que o método seja aplicado com o mesmo número de ordens de grandeza para os valores de constante de velocidade.",8.46,308,312,Qwen_Qwen3-0.6B-bf16.gguf,2026-12-07 20:44:47,"<think>
+
+</think>
+
+Método: **Explicit RK31 stiff**
+
+Por quê: O método RK31 stiff é um tipo de método de Runge-Kutta explicito, que é eficiente para resolver problemas com valores de constante de velocidade que variam por ordens de grandeza muito grandes. Ele é especialmente útil em simulações onde a precisão é crítica.
+
+Como usar:  
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+
+# Definição dos parâmetros
+t0, y0, y1, y2 = 0.0, 0.0, 0.0, 0.0
+dt = 0.001  # Passo mínimo
+
+# Definição da função de integração
+def f(t, y):
+    return [y1, y2, y0]
+
+# Solução do problema
+sol = solve_ivp(f, [t0, y0], [y1, y2], y0, t0, dt, method='RK31')
+
+# Exibindo os resultados
+sol.t
+sol.y
+```
+
+Cuidados:  
+- O método RK31 stiff é específico para problemas com valores de constante de velocidade muito grandes, e pode ser menos eficiente em problemas com valores menores.  
+- É importante garantir que o método seja aplicado com o mesmo número de ordens de grandeza para os valores de constante de velocidade."
+Qwen3-0.6B,F16,grafo,LS-02,sistemas_lineares,c,"Método: Iterativo refinamento  
+Por quê: O método iterativo refinamento é uma técnica eficiente para resolver sistemas lineares com matrizes densas, especialmente quando a precisão é crítica. Ele ajuda a otimizar o tempo de resolução e a garantir que a solução seja mais precisa, mesmo com matrizes de grande dimensão.  
+Como usar: ```import numpy as np; A = np.random.rand(500, 500); b = np.random.rand(500); x = np.linalg.solve(A, b); print(x)```  
+Cuidados: A precisão do método depende da matriz e do lado direito. Para matrices densas, é recomendado usar métodos como SciPy's `linalg.solve` ou NumPy's `linalg.solve`. A matriz deve ser invertível para garantir convergência.",6.59,1195,191,Qwen_Qwen3-0.6B-bf16.gguf,2026-12-07 20:44:53,"<think>
+
+</think>
+
+Método: Iterativo refinamento  
+Por quê: O método iterativo refinamento é uma técnica eficiente para resolver sistemas lineares com matrizes densas, especialmente quando a precisão é crítica. Ele ajuda a otimizar o tempo de resolução e a garantir que a solução seja mais precisa, mesmo com matrizes de grande dimensão.  
+Como usar: ```import numpy as np; A = np.random.rand(500, 500); b = np.random.rand(500); x = np.linalg.solve(A, b); print(x)```  
+Cuidados: A precisão do método depende da matriz e do lado direito. Para matrices densas, é recomendado usar métodos como SciPy's `linalg.solve` ou NumPy's `linalg.solve`. A matriz deve ser invertível para garantir convergência."
+Qwen3-0.6B,Q4_K_M,sem_busca,LS-01,sistemas_lineares,a,"Método: **Método de Gauss-Seidel**  
+Por quê: O método de Gauss-Seidel é uma técnica numérica que convergente para a solução de sistemas lineares, especialmente para matrizes esparsas e positivas definidas. Ele é eficiente para resolver problemas de alta dimensionalidade e é útil em contextos onde a matriz é bem definida e não é muito complexa.  
+Como usar: ```python
+import numpy as np
+from scipy.sparse.linalg import gmres
+
+# Matriz esparsa simétrica positiva definida
+A = np.array([[1, 0.5, 0.2, 0.1, 0.05, 0.01, 0.001, 0.0005, 0.0002, 0.00001],
+               [0.5, 1, 0.4, 0.3, 0.2, 0.1, 0.05, 0.01, 0.001, 0.0005],
+               [0.2, 0.4, 1, 0.2, 0.1, 0.05, 0.01, 0.001, 0.0005, 0.0002],
+               [0.1, 0.3, 0.2, 1, 0.05, 0.01, 0.001, 0.001, 0.0005, 0.0002],
+               [0.05, 0.2, 0.1, 0.05, 1, 0.01, 0.001, 0.001, 0.0005, 0.0002],
+               [0.01, 0.1, 0.05, 0.01, 0.05, 1, 0.001, 0.001, 0.0005, 0.0002],
+               [0.001, 0.05, 0.01, 0.01, 0.01, 1, 0.001, 0.001, 0.0005, 0.0002],
+               [0.0005, 0.01, 0.001, 0.01, 0.01, 0.001, 0.001, 1, 0.0005, 0.0002],
+               [0.0002, 0.001, 0.001, 0.01, 0.01, 0.001, 0.001, 0.001, 1]])
+
+# B
+b = np.array([0.1, 0.05,",9.59,172,700,Qwen_Qwen3-0.6B-Q4_K_M.gguf,2026-12-07 20:45:04,"<think>
+
+</think>
+
+Método: **Método de Gauss-Seidel**  
+Por quê: O método de Gauss-Seidel é uma técnica numérica que convergente para a solução de sistemas lineares, especialmente para matrizes esparsas e positivas definidas. Ele é eficiente para resolver problemas de alta dimensionalidade e é útil em contextos onde a matriz é bem definida e não é muito complexa.  
+Como usar: ```python
+import numpy as np
+from scipy.sparse.linalg import gmres
+
+# Matriz esparsa simétrica positiva definida
+A = np.array([[1, 0.5, 0.2, 0.1, 0.05, 0.01, 0.001, 0.0005, 0.0002, 0.00001],
+               [0.5, 1, 0.4, 0.3, 0.2, 0.1, 0.05, 0.01, 0.001, 0.0005],
+               [0.2, 0.4, 1, 0.2, 0.1, 0.05, 0.01, 0.001, 0.0005, 0.0002],
+               [0.1, 0.3, 0.2, 1, 0.05, 0.01, 0.001, 0.001, 0.0005, 0.0002],
+               [0.05, 0.2, 0.1, 0.05, 1, 0.01, 0.001, 0.001, 0.0005, 0.0002],
+               [0.01, 0.1, 0.05, 0.01, 0.05, 1, 0.001, 0.001, 0.0005, 0.0002],
+               [0.001, 0.05, 0.01, 0.01, 0.01, 1, 0.001, 0.001, 0.0005, 0.0002],
+               [0.0005, 0.01, 0.001, 0.01, 0.01, 0.001, 0.001, 1, 0.0005, 0.0002],
+               [0.0002, 0.001, 0.001, 0.01, 0.01, 0.001, 0.001, 0.001, 1]])
+
+# B
+b = np.array([0.1, 0.05, "
+Qwen3-0.6B,Q4_K_M,sem_busca,EDO-01,edo,b,"Método: **Integração por diferenças finitas**  
+Por quê: A integração por diferenças finitas é ideal para simular reações químicas com constantes de velocidade que diferem por ordens de grandeza, pois permite a análise de variações pequenas em tempo e espaço.  
+Como usar: ```import numpy as np  
+from scipy.integrate import solve_ivp  
+# Definição da equação diferencial  
+def dV/dt = -k1 * V + k2 * V  
+t0, V0 = 0, 1  
+t_span = [0, 10]  
+# Solução  
+sol = solve_ivp(dV, t0, [V0], t_span=t_span)  
+sol```  
+Cuidados: A integração por diferenças finitas exige uma solução de alta precisão, e o uso deve ser limitado a intervalos de tempo pequenos e com valores de velocidade variáveis que sejam bem controlados.",2.82,186,220,Qwen_Qwen3-0.6B-Q4_K_M.gguf,2026-12-07 20:45:06,"<think>
+
+</think>
+
+Método: **Integração por diferenças finitas**  
+Por quê: A integração por diferenças finitas é ideal para simular reações químicas com constantes de velocidade que diferem por ordens de grandeza, pois permite a análise de variações pequenas em tempo e espaço.  
+Como usar: ```import numpy as np  
+from scipy.integrate import solve_ivp  
+# Definição da equação diferencial  
+def dV/dt = -k1 * V + k2 * V  
+t0, V0 = 0, 1  
+t_span = [0, 10]  
+# Solução  
+sol = solve_ivp(dV, t0, [V0], t_span=t_span)  
+sol```  
+Cuidados: A integração por diferenças finitas exige uma solução de alta precisão, e o uso deve ser limitado a intervalos de tempo pequenos e com valores de velocidade variáveis que sejam bem controlados."
+Qwen3-0.6B,Q4_K_M,sem_busca,LS-02,sistemas_lineares,c,"Método: **Iteração de Newton-Raphson**  
+Por quê: A iteração de Newton-Raphson é uma técnica numérica eficiente para resolver sistemas lineares com matrizes densas, especialmente quando os lados direitos são diferentes. Ela convergente e pode ser aplicada em problemas com grande dimensão (500x500) sem problemas de computação.  
+Como usar: ```python  
+import numpy as np  
+from scipy.optimize import fsolve  
+
+# Matriz densa  
+A = np.random.rand(500, 500)  # Ajuste conforme necessário  
+b = np.random.rand(500)  # Lados direitos diferentes  
+
+# Solução  
+x = fsolve(lambda x: A @ x - b, np.zeros(500))  
+print(x)  
+```  
+Cuidados: Ajuste a matriz A e os lados direitos b para garantir convergência. Evite usar métodos que exigem maior computação em tempo real, como o método de Gauss-Seidel, se os lados direitos são muito diferentes.",3.03,169,243,Qwen_Qwen3-0.6B-Q4_K_M.gguf,2026-12-07 20:45:09,"<think>
+
+</think>
+
+Método: **Iteração de Newton-Raphson**  
+Por quê: A iteração de Newton-Raphson é uma técnica numérica eficiente para resolver sistemas lineares com matrizes densas, especialmente quando os lados direitos são diferentes. Ela convergente e pode ser aplicada em problemas com grande dimensão (500x500) sem problemas de computação.  
+Como usar: ```python  
+import numpy as np  
+from scipy.optimize import fsolve  
+
+# Matriz densa  
+A = np.random.rand(500, 500)  # Ajuste conforme necessário  
+b = np.random.rand(500)  # Lados direitos diferentes  
+
+# Solução  
+x = fsolve(lambda x: A @ x - b, np.zeros(500))  
+print(x)  
+```  
+Cuidados: Ajuste a matriz A e os lados direitos b para garantir convergência. Evite usar métodos que exigem maior computação em tempo real, como o método de Gauss-Seidel, se os lados direitos são muito diferentes."
+Qwen3-0.6B,Q4_K_M,texto,LS-01,sistemas_lineares,a,"Método: **Conjugate Gradient (CG) for sparse symmetric positive definite systems**  
+Por quê: O método CG é ideal para resolver sistemas de equações lineares com matrizes esparsas e positivas definidas, pois é uma técnica iterativa que minimiza o A-norma da erro e tem custo de per-iteração ~ O(nnz), o que é mais eficiente para matrizes esparsas.  
+Como usar: ```python  
+import numpy as np  
+A = np.array([[1, 2, 3, 4, 5],  
+               [2, 1, 2, 1, 0],  
+               [3, 2, 1, 2, 1],  
+               [4, 1, 1, 1, 2],  
+               [5, 0, 1, 2, 1]])  
+b = np.array([1, 2, 3, 4, 5])  
+x = np.linalg.solve(A, b)  
+```  
+Cuidados: A matriz esparsa deve ser bem organizada e a implementação do método deve ser eficiente para garantir convergência.",4.16,618,259,Qwen_Qwen3-0.6B-Q4_K_M.gguf,2026-12-07 20:45:14,"<think>
+
+</think>
+
+Método: **Conjugate Gradient (CG) for sparse symmetric positive definite systems**  
+Por quê: O método CG é ideal para resolver sistemas de equações lineares com matrizes esparsas e positivas definidas, pois é uma técnica iterativa que minimiza o A-norma da erro e tem custo de per-iteração ~ O(nnz), o que é mais eficiente para matrizes esparsas.  
+Como usar: ```python  
+import numpy as np  
+A = np.array([[1, 2, 3, 4, 5],  
+               [2, 1, 2, 1, 0],  
+               [3, 2, 1, 2, 1],  
+               [4, 1, 1, 1, 2],  
+               [5, 0, 1, 2, 1]])  
+b = np.array([1, 2, 3, 4, 5])  
+x = np.linalg.solve(A, b)  
+```  
+Cuidados: A matriz esparsa deve ser bem organizada e a implementação do método deve ser eficiente para garantir convergência."
+Qwen3-0.6B,Q4_K_M,texto,EDO-01,edo,b,"Método: **Explicit RK31 stiff**  
+Por quê: O método RK31 stiff é um método de integração explícito para problemas de valores iniciais, e é uma forma de Runge-Kutta. Ele é adequado para problemas com constantes de velocidade de ordem 1, 2 ou 3. O passo do integrador deve ser pequeno para garantir precisão.  
+Como usar: ```import numpy as np; from scipy.integrate import RK31F; t0, t1, t2 = 0, 1, 2; y0 = 0; y1 = 0; y2 = 0; y3 = 0; y4 = 0; y5 = 0; y6 = 0; y7 = 0; y8 = 0; y9 = 0; y10 = 0; y11 = 0; y12 = 0; y13 = 0; y14 = 0; y15 = 0; y16 = 0; y17 = 0; y18 = 0; y19 = 0; y20 = 0; y21 = 0; y22 = 0; y23 = 0; y24 = 0; y25 = 0; y26 = 0; y27 = 0; y28 = 0; y29 = 0; y30 = 0; y31 = 0; y32 = 0; y33 = 0; y34 = 0; y35 = 0; y36 = 0; y37 = 0; y38 = 0; y39 = 0; y40 = 0; y41 = 0; y42 = 0; y43 = 0; y44 = 0; y45 = 0; y46 = 0; y47 = 0; y48 = 0; y49 = 0; y50 = 0; y51 = 0; y52 = 0; y53 = 0; y54 = 0; y55 = 0; y56 = 0; y57 = 0; y58 = 0; y59 = 0; y60 = 0; y61 = 0; y62 = 0; y63 = 0; y64 = 0; y65 = 0; y66 = 0; y67 = 0; y68 = 0; y69 = 0; y70 = 0; y71 = 0; y72 = 0; y73 = 0; y74 = 0; y75 = 0; y76 = 0; y77 = 0; y78 = 0; y79 = 0; y80 = 0; y81 = 0; y82 =",10.09,289,700,Qwen_Qwen3-0.6B-Q4_K_M.gguf,2026-12-07 20:45:24,"<think>
+
+</think>
+
+Método: **Explicit RK31 stiff**  
+Por quê: O método RK31 stiff é um método de integração explícito para problemas de valores iniciais, e é uma forma de Runge-Kutta. Ele é adequado para problemas com constantes de velocidade de ordem 1, 2 ou 3. O passo do integrador deve ser pequeno para garantir precisão.  
+Como usar: ```import numpy as np; from scipy.integrate import RK31F; t0, t1, t2 = 0, 1, 2; y0 = 0; y1 = 0; y2 = 0; y3 = 0; y4 = 0; y5 = 0; y6 = 0; y7 = 0; y8 = 0; y9 = 0; y10 = 0; y11 = 0; y12 = 0; y13 = 0; y14 = 0; y15 = 0; y16 = 0; y17 = 0; y18 = 0; y19 = 0; y20 = 0; y21 = 0; y22 = 0; y23 = 0; y24 = 0; y25 = 0; y26 = 0; y27 = 0; y28 = 0; y29 = 0; y30 = 0; y31 = 0; y32 = 0; y33 = 0; y34 = 0; y35 = 0; y36 = 0; y37 = 0; y38 = 0; y39 = 0; y40 = 0; y41 = 0; y42 = 0; y43 = 0; y44 = 0; y45 = 0; y46 = 0; y47 = 0; y48 = 0; y49 = 0; y50 = 0; y51 = 0; y52 = 0; y53 = 0; y54 = 0; y55 = 0; y56 = 0; y57 = 0; y58 = 0; y59 = 0; y60 = 0; y61 = 0; y62 = 0; y63 = 0; y64 = 0; y65 = 0; y66 = 0; y67 = 0; y68 = 0; y69 = 0; y70 = 0; y71 = 0; y72 = 0; y73 = 0; y74 = 0; y75 = 0; y76 = 0; y77 = 0; y78 = 0; y79 = 0; y80 = 0; y81 = 0; y82 = "
+Qwen3-0.6B,Q4_K_M,texto,LS-02,sistemas_lineares,c,"Método: Iterativo refinement  
+Por quê: Este método ajuda a resolver sistemas lineares Ax = b com a mesma matriz densa 500x500, aumentando a precisão e reduzindo o erro residual.  
+Como usar: ```python  
+import numpy as np  
+A = np.random.rand(500, 500)  
+b = np.random.rand(500)  
+x = np.linalg.solve(A, b)  
+```  
+Cuidados: A matriz deve ser densa e de tamanho 500x500 para garantir eficiência.",2.54,734,134,Qwen_Qwen3-0.6B-Q4_K_M.gguf,2026-12-07 20:45:26,"<think>
+
+</think>
+
+Método: Iterativo refinement  
+Por quê: Este método ajuda a resolver sistemas lineares Ax = b com a mesma matriz densa 500x500, aumentando a precisão e reduzindo o erro residual.  
+Como usar: ```python  
+import numpy as np  
+A = np.random.rand(500, 500)  
+b = np.random.rand(500)  
+x = np.linalg.solve(A, b)  
+```  
+Cuidados: A matriz deve ser densa e de tamanho 500x500 para garantir eficiência."
+Qwen3-0.6B,Q4_K_M,grafo,LS-01,sistemas_lineares,a,"Método: **Conjugate Gradient (CG)**  
+Por quê: O método CG é ideal para resolver sistemas de equações lineares com matrizes esparsas e positivas definidas, pois é escalável e otimizado para isso.  
+Como usar: ```python```  
+```python  
+# Matriz esparsa simétrica positiva definida  
+A = ...  
+b = ...  
+result = cg(A, b)  
+```  
+Cuidados: A matriz esparsa deve ser tratada com métodos escalonados como CG ou BiCG, e o código deve ser ajustado para a estrutura específica da matriz.",2.99,981,140,Qwen_Qwen3-0.6B-Q4_K_M.gguf,2026-12-07 20:45:29,"<think>
+
+</think>
+
+Método: **Conjugate Gradient (CG)**  
+Por quê: O método CG é ideal para resolver sistemas de equações lineares com matrizes esparsas e positivas definidas, pois é escalável e otimizado para isso.  
+Como usar: ```python```  
+```python  
+# Matriz esparsa simétrica positiva definida  
+A = ...  
+b = ...  
+result = cg(A, b)  
+```  
+Cuidados: A matriz esparsa deve ser tratada com métodos escalonados como CG ou BiCG, e o código deve ser ajustado para a estrutura específica da matriz."
+Qwen3-0.6B,Q4_K_M,grafo,EDO-01,edo,b,"Método: **Passive Runge-Kutta method**  
+Por quê: O método **Passive Runge-Kutta** é uma forma de **Implicit Runge-Kutta**, que é adequado para resolver problemas com constantes de velocidade que variam de ordem 6 a 10. Ele é mais eficiente em contextos onde a variação da solução é pequena, e não é necessário resolver o problema em forma explícita.  
+Como usar: ```import numpy as np; from scipy.integrate import solve_ivp; # Define the system as a function of time and state variables; for example, def f(t, y): return [v1, v2, v3, v4, v5, v6]; solve_ivp(f, t0, y0, t_end, ...);```  
+Cuidados: A variável de estado deve ser mantida constante, e o método deve ser aplicado em intervalos de tempo comuns e pequenos passos.",2.99,308,214,Qwen_Qwen3-0.6B-Q4_K_M.gguf,2026-12-07 20:45:32,"<think>
+
+</think>
+
+Método: **Passive Runge-Kutta method**  
+Por quê: O método **Passive Runge-Kutta** é uma forma de **Implicit Runge-Kutta**, que é adequado para resolver problemas com constantes de velocidade que variam de ordem 6 a 10. Ele é mais eficiente em contextos onde a variação da solução é pequena, e não é necessário resolver o problema em forma explícita.  
+Como usar: ```import numpy as np; from scipy.integrate import solve_ivp; # Define the system as a function of time and state variables; for example, def f(t, y): return [v1, v2, v3, v4, v5, v6]; solve_ivp(f, t0, y0, t_end, ...);```  
+Cuidados: A variável de estado deve ser mantida constante, e o método deve ser aplicado em intervalos de tempo comuns e pequenos passos."
+Qwen3-0.6B,Q4_K_M,grafo,LS-02,sistemas_lineares,c,"Método: **Iterative refinement**  
+Por quê: O método iterativo de refinamento é ideal para resolver sistemas lineares com matrizes densas 500x500, pois permite a correção de resíduos em alta precisão, otimizando o tempo de resolução e reduzindo o número de iterações.  
+Como usar: ```python  
+import numpy as np  
+A = np.random.rand(500, 500)  
+b = np.random.rand(500)  
+x = np.linalg.solve(A, b)  
+```  
+Cuidados: A precisão do método depende da matriz e dos lados direitos, e é importante garantir que o sistema seja invertível para evitar erros.",3.86,1195,168,Qwen_Qwen3-0.6B-Q4_K_M.gguf,2026-12-07 20:45:36,"<think>
+
+</think>
+
+Método: **Iterative refinement**  
+Por quê: O método iterativo de refinamento é ideal para resolver sistemas lineares com matrizes densas 500x500, pois permite a correção de resíduos em alta precisão, otimizando o tempo de resolução e reduzindo o número de iterações.  
+Como usar: ```python  
+import numpy as np  
+A = np.random.rand(500, 500)  
+b = np.random.rand(500)  
+x = np.linalg.solve(A, b)  
+```  
+Cuidados: A precisão do método depende da matriz e dos lados direitos, e é importante garantir que o sistema seja invertível para evitar erros."

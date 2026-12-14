@@ -1,0 +1,5 @@
+modelo,quantizacao,bits,condicao,n,acerto,acerto_ic95,perigoso,perigoso_ic95
+Qwen3-0.6B,F16,16,graphrag,5,0.4,"[12%, 77%]",0.0,"[0%, 43%]"
+Qwen3-0.6B,F16,16,sem_busca,5,0.0,"[0%, 43%]",0.0,"[0%, 43%]"
+Qwen3-0.6B,Q4_K_M,4,graphrag,5,0.4,"[12%, 77%]",0.0,"[0%, 43%]"
+Qwen3-0.6B,Q4_K_M,4,sem_busca,5,0.4,"[12%, 77%]",0.0,"[0%, 43%]"
