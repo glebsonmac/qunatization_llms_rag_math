@@ -246,3 +246,5 @@ fig_*.png
 conferencia_manual_TESTE.csv
 _antigo/piloto_texto_livre/*
 !_antigo/piloto_texto_livre/resultados.csv
+degradacao_quantizacao.csv
+efeito_graphrag.csv
